@@ -30,7 +30,7 @@
     <meta name="twitter:description" content="Human-powered retail operations management. Scale with precision." />
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80" />
 
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=3" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -81,7 +81,8 @@
         *::after {
             box-sizing: border-box;
         }
-        img {
+        img,
+        video {
             max-width: 100%;
             display: block;
         }
@@ -144,22 +145,25 @@
                         </div>
                     </div>
                     <div class="hero-visual scroll-anim">
-                        <video
-                            id="heroVideo"
-                            class="hero-video"
-                            autoplay
-                            muted
-                            loop
-                            playsinline
-                            poster="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80"
-                        >
-                            <!-- Niche src mein apni upload ki hui video ka link lagayein -->
-                            <source src="WhatsApp%20Video%202026-12-08%20at%203.04.09%20PM%20(4)%20(1)%20(1).mp4" type="video/mp4" />
-                            Your browser does not support the video tag.
-                        </video>
-                        <button type="button" id="heroSoundBtn" class="hero-sound-btn" aria-label="Toggle video sound">
-                            🔊 Sound On
-                        </button>
+                        <div class="hero-video-box">
+                            <video
+                                id="heroVideo"
+                                class="hero-video"
+                                autoplay
+                                muted
+                                loop
+                                playsinline
+                                webkit-playsinline
+                                preload="auto"
+                                disablepictureinpicture
+                            >
+                                <source src="WhatsApp%20Video%202026-12-08%20at%203.04.09%20PM%20(4)%20(1)%20(1).mp4" type="video/mp4" />
+                                Your browser does not support the video tag.
+                            </video>
+                            <button type="button" id="heroSoundBtn" class="hero-sound-btn" aria-label="Toggle video sound">
+                                🔊 Sound On
+                            </button>
+                        </div>
                         <div class="floating-badge badge-1">📊 Real-Time Analytics</div>
                         <div class="floating-badge badge-2">🎥 24/7 Surveillance</div>
                     </div>
@@ -511,6 +515,6 @@
         <span class="chat-tooltip">Chat with us</span>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>
