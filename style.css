@@ -212,10 +212,41 @@ footer {
     flex: 1;
     position: relative;
 }
-.hero-visual img {
+.hero-visual img,
+.hero-visual video {
     width: 100%;
+    display: block;
     border-radius: 20px;
     box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    background: var(--primary-color);
+    object-fit: cover;
+    cursor: pointer;
+}
+.hero-sound-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+    background: rgba(10, 22, 40, 0.85);
+    color: var(--white);
+    border: 1px solid rgba(0, 212, 255, 0.5);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.hero-sound-btn:hover {
+    background: var(--primary-color);
+    border-color: var(--secondary-color);
+    transform: translateY(-2px);
 }
 .floating-badge {
     position: absolute;
@@ -755,6 +786,13 @@ footer {
     .hero-title { font-size: 38px; }
     .hero-buttons { flex-direction: column; align-items: center; }
     .hero-stats { flex-direction: column; gap: 10px; }
+    .hero-visual { width: 100%; }
+    .hero-sound-btn {
+        top: 12px;
+        right: 12px;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
 
     .pricing-grid-4 { grid-template-columns: 1fr; gap: 40px; }
     .pricing-card { padding: 40px 25px; }
