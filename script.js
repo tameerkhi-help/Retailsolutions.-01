@@ -191,17 +191,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 9. HERO VIDEO SOUND CONTROL
+    // 9. HERO VIDEO AUTOPLAY & SOUND CONTROL (All Mobile + Desktop)
     const heroVideo = document.getElementById('heroVideo');
     const heroSoundBtn = document.getElementById('heroSoundBtn');
     if (heroVideo && heroSoundBtn) {
+        // Har mobile browser par automatic silent autoplay ensure karein
+        heroVideo.muted = true;
+        heroVideo.playsInline = true;
+        heroVideo.play().catch(() => {});
+
         function updateSoundUI() {
             heroSoundBtn.textContent = heroVideo.muted ? '🔊 Sound On' : '🔇 Mute';
             heroSoundBtn.setAttribute('aria-pressed', String(!heroVideo.muted));
         }
 
+        function removeFirstInteractionListeners() {
+            document.removeEventListener('click', unlockAudioOnFirstInteraction);
+            document.removeEventListener('touchstart', unlockAudioOnFirstInteraction);
+        }
+
         function toggleHeroSound(e) {
             if (e) e.stopPropagation();
+            removeFirstInteractionListeners();
             heroVideo.muted = !heroVideo.muted;
             if (heroVideo.paused) {
                 heroVideo.play().catch(() => {});
@@ -212,19 +223,29 @@ document.addEventListener('DOMContentLoaded', () => {
         heroSoundBtn.addEventListener('click', toggleHeroSound);
         heroVideo.addEventListener('click', toggleHeroSound);
 
-        // Visitor ke page par kahin bhi pehle click/tap karte hi awaaz automatic on ho jayegi
-        function unlockAudioOnFirstInteraction() {
+        // Page par kahin bhi pehle click/tap par awaaz automatic on karein (bina double-toggle bug ke)
+        function unlockAudioOnFirstInteraction(e) {
+            if (e.target.closest('#heroSoundBtn') || e.target.closest('#heroVideo')) {
+                removeFirstInteractionListeners();
+                return;
+            }
             if (heroVideo.muted) {
                 heroVideo.muted = false;
                 heroVideo.play().catch(() => {});
                 updateSoundUI();
             }
-            document.removeEventListener('click', unlockAudioOnFirstInteraction);
-            document.removeEventListener('touchstart', unlockAudioOnFirstInteraction);
+            removeFirstInteractionListeners();
         }
 
         document.addEventListener('click', unlockAudioOnFirstInteraction);
         document.addEventListener('touchstart', unlockAudioOnFirstInteraction, { passive: true });
+
+        // Agar mobile par user app switch karke wapas aaye to video dobara chalaye
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && heroVideo.paused) {
+                heroVideo.play().catch(() => {});
+            }
+        });
     }
 
 });
