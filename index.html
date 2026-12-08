@@ -144,7 +144,22 @@
                         </div>
                     </div>
                     <div class="hero-visual scroll-anim">
-                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" alt="Vibevault enterprise retail operations dashboard" loading="lazy" />
+                        <video
+                            id="heroVideo"
+                            class="hero-video"
+                            autoplay
+                            muted
+                            loop
+                            playsinline
+                            poster="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80"
+                        >
+                            <!-- Niche src mein apni upload ki hui video ka link lagayein -->
+                            <source src="videos/hero-video.mp4" type="video/mp4" />
+                            Your browser does not support the video tag.
+                        </video>
+                        <button type="button" id="heroSoundBtn" class="hero-sound-btn" aria-label="Toggle video sound">
+                            🔊 Sound On
+                        </button>
                         <div class="floating-badge badge-1">📊 Real-Time Analytics</div>
                         <div class="floating-badge badge-2">🎥 24/7 Surveillance</div>
                     </div>
