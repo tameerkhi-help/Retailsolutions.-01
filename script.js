@@ -191,4 +191,40 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // 9. HERO VIDEO SOUND CONTROL
+    const heroVideo = document.getElementById('heroVideo');
+    const heroSoundBtn = document.getElementById('heroSoundBtn');
+    if (heroVideo && heroSoundBtn) {
+        function updateSoundUI() {
+            heroSoundBtn.textContent = heroVideo.muted ? '🔊 Sound On' : '🔇 Mute';
+            heroSoundBtn.setAttribute('aria-pressed', String(!heroVideo.muted));
+        }
+
+        function toggleHeroSound(e) {
+            if (e) e.stopPropagation();
+            heroVideo.muted = !heroVideo.muted;
+            if (heroVideo.paused) {
+                heroVideo.play().catch(() => {});
+            }
+            updateSoundUI();
+        }
+
+        heroSoundBtn.addEventListener('click', toggleHeroSound);
+        heroVideo.addEventListener('click', toggleHeroSound);
+
+        // Visitor ke page par kahin bhi pehle click/tap karte hi awaaz automatic on ho jayegi
+        function unlockAudioOnFirstInteraction() {
+            if (heroVideo.muted) {
+                heroVideo.muted = false;
+                heroVideo.play().catch(() => {});
+                updateSoundUI();
+            }
+            document.removeEventListener('click', unlockAudioOnFirstInteraction);
+            document.removeEventListener('touchstart', unlockAudioOnFirstInteraction);
+        }
+
+        document.addEventListener('click', unlockAudioOnFirstInteraction);
+        document.addEventListener('touchstart', unlockAudioOnFirstInteraction, { passive: true });
+    }
+
 });
