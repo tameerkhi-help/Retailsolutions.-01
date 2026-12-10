@@ -97,14 +97,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function updateCarousel() {
             slidesPerView = getSlidesPerView();
-            const slideWidth = 100 / slidesPerView;
+            const cardBasis = `calc((100% - ${gap * (slidesPerView - 1)}px) / ${slidesPerView})`;
             slides.forEach(slide => {
-                slide.style.minWidth = `calc(${slideWidth}% - ${(gap * (slidesPerView - 1)) / slidesPerView}px)`;
+                slide.style.flex = `0 0 ${cardBasis}`;
+                slide.style.minWidth = '0';
             });
+
             const maxIndex = Math.max(0, totalSlides - slidesPerView);
             if (currentIndex > maxIndex) currentIndex = maxIndex;
 
-            const stepPx = slides[0].offsetWidth + gap;
+            const stepPx = slides[0].getBoundingClientRect().width + gap;
             track.style.transform = `translateX(-${currentIndex * stepPx}px)`;
             updateDots();
         }
