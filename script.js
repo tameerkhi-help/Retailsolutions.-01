@@ -4,13 +4,28 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    // 1. MOBILE MENU
+    // 1. MOBILE MENU (Click + Keyboard Support)
     const hamburger = document.querySelector('.hamburger');
     const navLinks = document.querySelector('.nav-links');
     if (hamburger && navLinks) {
-        hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+        const toggleMenu = () => {
+            const isOpen = navLinks.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', String(isOpen));
+        };
+
+        hamburger.addEventListener('click', toggleMenu);
+        hamburger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleMenu();
+            }
+        });
+
         document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => navLinks.classList.remove('active'));
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+            });
         });
     }
 
@@ -57,18 +72,21 @@ document.addEventListener('DOMContentLoaded', () => {
         processCards.forEach(card => stepObserver.observe(card));
     }
 
-    // 5. CAROUSELS (Features & Testimonials)
+    // 5. CAROUSELS (Features & Testimonials - Exact Gap Alignment)
     function initCarousel(wrapperId, slideSelector, autoScroll = true) {
         const wrapper = document.getElementById(wrapperId);
         if (!wrapper) return;
         const track = wrapper.querySelector('.carousel-track');
-        const slides = track.querySelectorAll(slideSelector);
+        const slides = track ? track.querySelectorAll(slideSelector) : [];
+        if (!track || !slides.length) return;
+
         const prevBtn = wrapper.querySelector('.carousel-btn.prev');
         const nextBtn = wrapper.querySelector('.carousel-btn.next');
         const dotsContainer = wrapper.querySelector('.carousel-dots');
+        const gap = 20;
         let currentIndex = 0;
         let slidesPerView = 1;
-        let totalSlides = slides.length;
+        const totalSlides = slides.length;
         let interval;
 
         function getSlidesPerView() {
@@ -81,11 +99,13 @@ document.addEventListener('DOMContentLoaded', () => {
             slidesPerView = getSlidesPerView();
             const slideWidth = 100 / slidesPerView;
             slides.forEach(slide => {
-                slide.style.minWidth = `calc(${slideWidth}% - ${(20 * (slidesPerView - 1)) / slidesPerView}px)`;
+                slide.style.minWidth = `calc(${slideWidth}% - ${(gap * (slidesPerView - 1)) / slidesPerView}px)`;
             });
             const maxIndex = Math.max(0, totalSlides - slidesPerView);
             if (currentIndex > maxIndex) currentIndex = maxIndex;
-            track.style.transform = `translateX(-${currentIndex * (100 / slidesPerView)}%)`;
+
+            const stepPx = slides[0].offsetWidth + gap;
+            track.style.transform = `translateX(-${currentIndex * stepPx}px)`;
             updateDots();
         }
 
@@ -97,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const dot = document.createElement('span');
                 dot.classList.toggle('active', i === Math.floor(currentIndex / slidesPerView));
                 dot.addEventListener('click', () => {
-                    currentIndex = i * slidesPerView;
+                    currentIndex = Math.min(i * slidesPerView, Math.max(0, totalSlides - slidesPerView));
                     updateCarousel();
                     resetAutoScroll();
                 });
@@ -105,14 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        function goToSlide(index) {
-            const maxIndex = Math.max(0, totalSlides - slidesPerView);
-            currentIndex = Math.min(Math.max(0, index), maxIndex);
-            updateCarousel();
-        }
-
         function nextSlide() {
-            const maxIndex = Math.max(0, totalSlides - slidesPerView);
             if (currentIndex + slidesPerView >= totalSlides) {
                 currentIndex = 0;
             } else {
@@ -183,11 +196,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 8. FLOATING CHAT BADGE
+    // 8. FLOATING CHAT BADGE (Click + Keyboard Support)
     const chatBadge = document.getElementById('chatBadge');
     if (chatBadge) {
-        chatBadge.addEventListener('click', () => {
-            alert('Live chat coming soon! For now, please use the contact form or email us at sales@vibevault.com');
+        const openChatNotice = () => {
+            alert('Live chat coming soon! For now, please use our contact form or email us at retailsolutions@vibevault1.store');
+        };
+        chatBadge.addEventListener('click', openChatNotice);
+        chatBadge.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openChatNotice();
+            }
         });
     }
 
@@ -195,7 +215,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const heroVideo = document.getElementById('heroVideo');
     const heroSoundBtn = document.getElementById('heroSoundBtn');
     if (heroVideo && heroSoundBtn) {
-        // Har mobile browser par automatic silent autoplay ensure karein
         heroVideo.muted = true;
         heroVideo.playsInline = true;
         heroVideo.play().catch(() => {});
@@ -223,7 +242,6 @@ document.addEventListener('DOMContentLoaded', () => {
         heroSoundBtn.addEventListener('click', toggleHeroSound);
         heroVideo.addEventListener('click', toggleHeroSound);
 
-        // Page par kahin bhi pehle click/tap par awaaz automatic on karein (bina double-toggle bug ke)
         function unlockAudioOnFirstInteraction(e) {
             if (e.target.closest('#heroSoundBtn') || e.target.closest('#heroVideo')) {
                 removeFirstInteractionListeners();
@@ -240,9 +258,10 @@ document.addEventListener('DOMContentLoaded', () => {
         document.addEventListener('click', unlockAudioOnFirstInteraction);
         document.addEventListener('touchstart', unlockAudioOnFirstInteraction, { passive: true });
 
-        // Agar mobile par user app switch karke wapas aaye to video dobara chalaye
         document.addEventListener('visibilitychange', () => {
-            if (!document.hidden && heroVideo.paused) {
+            if (document.hidden) {
+                if (!heroVideo.paused) heroVideo.pause();
+            } else if (heroVideo.paused) {
                 heroVideo.play().catch(() => {});
             }
         });
