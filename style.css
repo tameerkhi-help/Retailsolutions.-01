@@ -319,28 +319,34 @@ footer {
 }
 
 /* ===== CAROUSEL ===== */
+.features-carousel-section,
+.testimonials-section {
+    padding: 80px 0;
+}
 .carousel-wrapper {
     position: relative;
     overflow: hidden;
-    padding: 20px 0;
+    padding: 20px 4px;
+    width: 100%;
 }
 .carousel-track {
     display: flex;
     transition: transform 0.5s ease;
     gap: 20px;
+    width: 100%;
 }
 .carousel-slide, .testimonial-slide {
-    min-width: calc(33.33% - 14px);
+    flex: 0 0 calc((100% - 40px) / 3);
+    min-width: 0;
     background: var(--white);
     border-radius: 16px;
-    padding: 30px 20px;
+    padding: 35px 24px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.05);
     border: 1px solid var(--border-color);
-    flex-shrink: 0;
     text-align: center;
 }
 .testimonial-slide {
-    min-width: calc(50% - 10px);
+    flex: 0 0 calc((100% - 20px) / 2);
 }
 .feature-icon { font-size: 40px; margin-bottom: 15px; }
 .carousel-slide h3 { font-size: 22px; margin-bottom: 10px; }
@@ -376,25 +382,25 @@ footer {
     top: 50%;
     transform: translateY(-50%);
     background: rgba(255,255,255,0.95);
-    border: none;
+    border: 1px solid var(--border-color);
     width: 40px;
     height: 40px;
     border-radius: 50%;
     font-size: 24px;
     cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
     z-index: 2;
     transition: var(--transition);
 }
 .carousel-btn:hover { background: var(--primary-accent); color: white; }
-.carousel-btn.prev { left: -5px; }
-.carousel-btn.next { right: -5px; }
+.carousel-btn.prev { left: 6px; }
+.carousel-btn.next { right: 6px; }
 
 .carousel-dots {
     display: flex;
     justify-content: center;
     gap: 10px;
-    margin-top: 20px;
+    margin-top: 25px;
 }
 .carousel-dots span {
     width: 12px;
@@ -796,8 +802,8 @@ footer {
     }
     .footer-grid { flex-direction: column; text-align: center; gap: 20px; }
     .mega-cta-flex { flex-direction: column; text-align: center; }
-    .carousel-slide { min-width: calc(50% - 10px); }
-    .testimonial-slide { min-width: calc(100% - 10px); }
+    .carousel-slide { flex: 0 0 calc((100% - 20px) / 2); min-width: 0; }
+    .testimonial-slide { flex: 0 0 100%; min-width: 0; }
     .process-progress { display: none; }
 }
 
@@ -835,7 +841,7 @@ footer {
     .pricing-card { padding: 40px 25px; }
     .tier-desc { min-height: auto; }
 
-    .carousel-slide { min-width: calc(100% - 10px); }
+    .carousel-slide { flex: 0 0 100%; min-width: 0; }
     .form-row-extended { flex-direction: column; gap: 0; }
     .contact-form-large-extended { padding: 30px 20px; }
     .process-card-detailed { flex-direction: column; text-align: center; padding: 30px; }
